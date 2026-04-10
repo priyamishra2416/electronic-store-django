@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="site-main py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="mb-4">Checkout</h3>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="name" class="form-control"
+                                           value="{{ form_data.name|default:request.user.username }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control"
+                                           value="{{ form_data.email|default:request.user.email }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" name="phone" class="form-control"
+                                           value="{{ form_data.phone|default:'' }}" required>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea name="address" class="form-control" rows="4" required>{{ form_data.address|default:'' }}</textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Pay with Razorpay</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3">Order Summary</h4>
+                        {% for item in cart_items %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>{{ item.product.item_name }} x {{ item.quantity }}</span>
+                                <span>Rs. {{ item.subtotal }}</span>
+                            </div>
+                        {% endfor %}
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span>Rs. {{ cart_total }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% if open_razorpay %}
+<form id="razorpay-success-form" method="post" action="{% url 'verify_payment' %}">
+    {% csrf_token %}
+    <input type="hidden" name="order_db_id" value="{{ order.id }}">
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id" value="{{ razorpay_order_id }}">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var options = {
+            key: "{{ razorpay_key_id }}",
+            amount: "{{ razorpay_amount }}",
+            currency: "INR",
+            name: "My Store",
+            description: "Order Payment",
+            order_id: "{{ razorpay_order_id }}",
+            handler: function (response) {
+                document.getElementById("razorpay_payment_id").value = response.razorpay_payment_id;
+                document.getElementById("razorpay_order_id").value = response.razorpay_order_id;
+                document.getElementById("razorpay_signature").value = response.razorpay_signature;
+                document.getElementById("razorpay-success-form").submit();
+            },
+            prefill: {
+                name: "{{ order.name|escapejs }}",
+                email: "{{ order.email|escapejs }}",
+                contact: "{{ order.phone|escapejs }}"
+            },
+            theme: {
+                color: "#0d6efd"
+            },
+            modal: {
+                ondismiss: function () {
+                    window.location.href = "{% url 'payment_failed' order.id %}";
+                }
+            }
+        };
+
+        var razorpayCheckout = new Razorpay(options);
+        razorpayCheckout.on("payment.failed", function () {
+            window.location.href = "{% url 'payment_failed' order.id %}";
+        });
+        razorpayCheckout.open();
+    });
+</script>
+{% endif %}
+{% endblock %}

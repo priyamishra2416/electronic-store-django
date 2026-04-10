@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <!-- MAIN -->
+    <main class="site-main contact-us">
+        <div class="container">
+            <ol class="breadcrumb-page">
+                <li><a href="index.html">Home </a></li>
+                <li class="active"><a href="#">Contact Us</a></li>
+            </ol>
+        </div>
+    <!-- <div> -->
+        <!-- <iframe src="https://www.bing.com/ck/a?!&&p=b5da243c97306d5a0bd31e23ba4093c75e58782b8816bce7e704d3b7028b9a3fJmltdHM9MTc2ODE3NjAwMA&ptn=3&ver=2&hsh=4&fclid=374ea79b-55be-6ba8-1a84-b23254776ac5&psq=maps+google&u=a1aHR0cHM6Ly9tYXBzLmdvb2dsZS5jb20v" 
+        width="100%" height="100%" allowfullscreen=" " loading="lazy"></iframe>
+    </div> -->
+        <div class="container">
+            <div class="row">
+                <div class="contact-map full-width">
+                    <div class="google-map">
+                        <div class="dagon-google-maps" id="dagon-google-maps" data-hue="" data-lightness="1" data-map-style="2"
+                             data-saturation="-99" data-longitude="-73.985130" data-latitude="40.758896" data-pin-icon=""
+                             data-zoom="14" data-map-type="ROADMAP"></div>
+                        <span class="fa fa-map-marker"></span>
+                    </div>
+                </div>
+                <form class="form-contact" method="post">
+                    {% csrf_token %}
+                    <div class="col-md-5">
+                        <div class="contact-info">
+                            <h5 class="title-contact">Leave a Message</h5>
+                            <p class="form-row form-row-wide">
+                                <label>FName<span class="required">*</span></label>
+                                <input type="text" name="Fname" placeholder="First name" class="input-text">
+                            </p>
+                            <p class="form-row form-row-wide">
+                                <label>Email<span class="required">*</span></label>
+                                <input type="email" name="Email" placeholder="email" class="input-text">
+                            </p>
+                            <p class="form-row form-row-wide">
+                                <label>Phone Number<span class="required"></span></label>
+                                <input type="number" name="PhoneNumber" placeholder="Phone number" class="input-text">
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <p class="form-row form-row-wide form-text">
+                            <label>Comment<span class="required"></span></label>
+                            <textarea title="message" aria-invalid="false" class="textarea-control" rows="5" cols="40"
+                                      name="Comment"></textarea>
+                        </p>
+                        <!-- <p class="form-row"> -->
+                            <button type="submit" name="Submit" class="button-submit"> submit </button>
+                        <!-- </p> -->
+                    </div>
+                </form>
+                <div class="col-md-3 contact-detail">
+                    <h5 class="title-contact">Contact Detail</h5>
+                    <div class="contacts-info ">
+                        <div class="contact-icon"><i class="flaticon-email" aria-hidden="true"></i></div>
+                        <h4 class="title-info">Email</h4>
+                        <div class="info-detail"> Support1@Furnituremini.com</div>
+                    </div>
+                    <div class="contacts-info ">
+                        <div class="contact-icon"><i class="flaticon-telephone" aria-hidden="true"></i></div>
+                        <h4 class="title-info">Phone</h4>
+                        <div class="info-detail">0123-465-789-111</div>
+                    </div>
+                    <div class="contacts-info ">
+                        <div class="contact-icon"><i class="flaticon-placeholder" aria-hidden="true"></i></div>
+                        <h4 class="title-info">Mail Office</h4>
+                        <div class="info-detail">Sed ut perspiciatis unde omnis Street Name, Los Angeles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main><!-- end MAIN -->
+    <!-- FOOTER -->
+   {% endblock %}

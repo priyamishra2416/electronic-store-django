@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .catalog-page {
+        padding: 2.5rem 0 4rem;
+    }
+
+    .catalog-shell {
+        max-width: 1380px;
+        margin: 0 auto;
+    }
+
+    .catalog-intro {
+        background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+        border-radius: 28px;
+        color: #fff;
+        padding: 2rem;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+        margin-bottom: 2rem;
+    }
+
+    .catalog-layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: start;
+    }
+
+    .catalog-sidebar,
+    .catalog-main,
+    .filter-card,
+    .product-card-clean {
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .catalog-sidebar {
+        padding: 1.5rem;
+        position: sticky;
+        top: 145px;
+    }
+
+    .sidebar-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+    }
+
+    .filter-card {
+        padding: 1.2rem;
+        background: #f8fafc;
+        box-shadow: none;
+        border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .filter-card + .filter-card {
+        margin-top: 1rem;
+    }
+
+    .filter-card h6 {
+        font-weight: 700;
+        margin-bottom: 0.9rem;
+        color: #0f172a;
+    }
+
+    .filter-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 0.8rem;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #334155;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .filter-link:hover,
+    .filter-link.active {
+        background: #e0edff;
+        color: #1d4ed8;
+        transform: translateX(2px);
+    }
+
+    .catalog-main {
+        padding: 1.5rem;
+    }
+
+    .catalog-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .catalog-toolbar h2 {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .catalog-toolbar p {
+        margin: 0.35rem 0 0;
+        color: #64748b;
+    }
+
+    .toolbar-chip {
+        background: #fff7ed;
+        color: #c2410c;
+        border-radius: 999px;
+        padding: 0.65rem 1rem;
+        font-size: 0.92rem;
+        font-weight: 700;
+        border: 1px solid rgba(251, 146, 60, 0.25);
+    }
+
+    .product-grid-clean {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .product-card-clean {
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        height: 100%;
+    }
+
+    .product-card-clean:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 28px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .product-image-wrap {
+        display: block;
+        height: 250px;
+        background: linear-gradient(180deg, #f8fafc, #eef2f7);
+        padding: 1rem;
+    }
+
+    .product-image-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 18px;
+        background: #fff;
+    }
+
+    .product-content-clean {
+        padding: 1.25rem;
+    }
+
+    .product-category-badge {
+        display: inline-flex;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .product-title-clean {
+        font-size: 1.02rem;
+        font-weight: 700;
+        line-height: 1.45;
+        margin-bottom: 0.55rem;
+        min-height: 48px;
+    }
+
+    .product-title-clean a {
+        color: #0f172a;
+        text-decoration: none;
+    }
+
+    .product-title-clean a:hover {
+        color: #1d4ed8;
+    }
+
+    .product-price-clean {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 0.7rem;
+    }
+
+    .rating-stars-clean {
+        color: #f59e0b;
+        font-size: 0.9rem;
+        letter-spacing: 0.08rem;
+        margin-bottom: 1rem;
+    }
+
+    .add-cart-btn-clean {
+        width: 100%;
+        border: 0;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: #fff;
+        font-weight: 700;
+        padding: 0.9rem 1rem;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .add-cart-btn-clean:hover {
+        transform: translateY(-1px);
+        opacity: 0.96;
+    }
+
+    .empty-state-clean {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        border: 1px dashed rgba(15, 23, 42, 0.12);
+        border-radius: 24px;
+        background: #f8fafc;
+    }
+
+    .price-range-note {
+        font-size: 0.92rem;
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 1199.98px) {
+        .product-grid-clean {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .catalog-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .catalog-sidebar {
+            position: static;
+        }
+
+        .product-grid-clean {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .catalog-page {
+            padding: 1.5rem 0 3rem;
+        }
+
+        .catalog-intro,
+        .catalog-sidebar,
+        .catalog-main {
+            border-radius: 20px;
+        }
+
+        .product-grid-clean {
+            grid-template-columns: 1fr;
+        }
+
+        .product-image-wrap {
+            height: 220px;
+        }
+    }
+</style>
+
+<section class="catalog-page">
+    <div class="container catalog-shell">
+        <div class="catalog-intro">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill text-bg-light px-3 py-2 mb-3">Curated Electronics Collection</span>
+                    <h1 class="display-6 fw-bold mb-3">Shop premium gadgets with a cleaner, smarter browsing experience</h1>
+                    <p class="mb-0 text-white-50">Explore modern electronics, compare categories, and add your favorite products to cart with a professional marketplace-style layout.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'home' %}" class="btn btn-warning btn-lg rounded-pill px-4 fw-semibold">Back to Home</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="catalog-layout">
+            <aside class="catalog-sidebar">
+                <div class="sidebar-title">Filters & Categories</div>
+
+                <div class="filter-card">
+                    <h6>Browse Categories</h6>
+                    <a href="{% url 'grid-product' %}" class="filter-link {% if not selected_category %}active{% endif %}">
+                        <span>All Products</span>
+                        <span>{{ products|length }}</span>
+                    </a>
+                    {% for category in categories %}
+                        <a href="{% url 'grid-product-by-category' category.id %}" class="filter-link {% if selected_category and selected_category.id == category.id %}active{% endif %}">
+                            <span>{{ category.category_name }}</span>
+                            <span>{{ category.published_count }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+
+                <div class="filter-card">
+                    <h6>Price Range</h6>
+                    <div class="price-range-note">
+                        Browse affordable accessories, mid-range gadgets, and premium electronics in one clean catalog layout.
+                    </div>
+                </div>
+            </aside>
+
+            <section class="catalog-main">
+                <div class="catalog-toolbar">
+                    <div>
+                        <h2>
+                            {% if selected_category %}
+                                {{ selected_category.category_name }}
+                            {% else %}
+                                Product Collection
+                            {% endif %}
+                        </h2>
+                        <p>
+                            {% if products %}
+                                Showing {{ products|length }} product{{ products|length|pluralize }}
+                            {% else %}
+                                No products available in this section
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="toolbar-chip">Responsive Grid Layout</div>
+                </div>
+
+                {% if products %}
+                    <div class="product-grid-clean">
+                        {% for product in products %}
+                            <article class="product-card-clean">
+                                <a href="{% url 'detail' product.id %}" class="product-image-wrap">
+                                    <img src="{{ product.img.url }}" alt="{{ product.item_name }}">
+                                </a>
+
+                                <div class="product-content-clean">
+                                    <span class="product-category-badge">{{ product.cat_name.category_name }}</span>
+
+                                    <h3 class="product-title-clean">
+                                        <a href="{% url 'detail' product.id %}">{{ product.item_name }}</a>
+                                    </h3>
+
+                                    <div class="product-price-clean">₹{{ product.price }}</div>
+
+                                    <div class="rating-stars-clean">
+                                        {% for _ in product.full_stars %}
+                                            <i class="bi bi-star-fill"></i>
+                                        {% endfor %}
+                                        {% for _ in product.empty_stars %}
+                                            <i class="bi bi-star"></i>
+                                        {% endfor %}
+                                    </div>
+
+                                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit" class="add-cart-btn-clean">Add to Cart</button>
+                                    </form>
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state-clean">
+                        <h4 class="fw-bold mb-2">No products found</h4>
+                        <p class="text-muted mb-4">
+                            {% if selected_category %}
+                                No published products are linked to <strong>{{ selected_category.category_name }}</strong> right now.
+                            {% else %}
+                                Try another category or go back to the full product listing.
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'grid-product' %}" class="btn btn-dark rounded-pill px-4">View All Products</a>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <!-- MAIN -->
+    <main class="site-main shopping-cart">
+        <div class="container">
+            <ol class="breadcrumb-page">
+                <li><a href="index.html">Home </a></li>
+                <li class="active"><a href="#">Compare</a></li>
+            </ol>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <form class="form-cart form-wishlist">
+                        <div class="table-cart">
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th class="tb-image"></th>
+                                    <th class="tb-product">Product Name</th>
+                                    <th class="tb-price">Unit Price</th>
+                                    <th class="tb-qty">Variation</th>
+                                    <th class="tb-add">Add To Cart</th>
+                                    <th class="tb-remove"></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="tb-image"><a href="#" class="item-photo"><img
+                                            src="{% static 'assets/images/cart1.jpg' %}"
+                                            alt="cart"></a></td>
+                                    <td class="tb-product">
+                                        <div class="product-name"><a href="#">Modern Watches</a></div>
+                                    </td>
+                                    <td class="tb-price">
+                                        <span class="price">$229.00</span>
+                                    </td>
+                                    <td class="tb-var">
+                                        <span>Color: Red, Blue, Yellow</span>
+                                    </td>
+                                    <td class="tb-add">
+                                        <button type="submit">
+                                            <span>Add To Cart</span>
+                                        </button>
+                                    </td>
+                                    <td class="tb-remove">
+                                        <a href="#" class="action-remove"><span><i class="flaticon-close"
+                                                                                   aria-hidden="true"></i></span></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tb-image"><a href="#" class="item-photo"><img
+                                            src="{% static 'assets/images/cart2.jpg' %}"
+                                            alt="cart"></a>
+                                    <td class="tb-product">
+                                        <div class="product-name"><a href="#">Photo Camera
+                                        </a></div>
+                                    </td>
+                                    <td class="tb-price">
+                                        <span class="price">$229.00</span>
+                                    </td>
+                                    <td class="tb-var">
+                                        <span>Color: Red, Black, White</span>
+                                    </td>
+                                    <td class="tb-add">
+                                        <button type="submit">
+                                            <span>Add To Cart</span>
+                                        </button>
+                                    </td>
+                                    <td class="tb-remove">
+                                        <a href="#" class="action-remove"><span><i class="flaticon-close"
+                                                                                   aria-hidden="true"></i></span></a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="yith_wcwl_wishlist_footer">
+                            <!-- Sharing section -->
+                            <div class="yith-wcwl-share">
+                                <h4 class="yith-wcwl-share-title">Share on:</h4>
+                                <ul>
+                                    <li class="share-button">
+                                        <a target="_blank" class="facebook" href="#" title="Facebook">
+                                            <i class="fa fa-facebook"></i>
+                                        </a>
+                                    </li>
+                                    <li class="share-button">
+                                        <a target="_blank" class="twitter"
+                                           href="https://twitter.com/share?url=https%3A%2F%2Ftechone.kutethemes.net%2Fwishlist%2Fview%2FI16LZO2GDEP9%2F&amp;text="
+                                           title="Twitter">
+                                            <i class="fa fa-twitter"></i> </a>
+                                    </li>
+                                    <li class="share-button">
+                                        <a target="_blank" class="pinterest" href="#" title="Pinterest">
+                                            <i class="fa fa-pinterest"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main><!-- end MAIN -->
+    <!-- FOOTER -->
+    {% endblock %}

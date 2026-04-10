@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main class="site-main">
+    <div class="container">
+        <ol class="breadcrumb-page">
+            <li><a href="{% url 'home' %}">Home </a></li>
+            <li class="active"><a href="#">Detail</a></li>
+        </ol>
+    </div>
+
+    <div class="container">
+        <div class="product-content-single">
+            <div class="row">
+                <div class="col-md-6 col-sm-12 padding-right">
+                    <div class="product-media">
+                        <div class="image-preview-container image-thick-box image_preview_container">
+                            <img id="img_zoom" data-zoom-image="assets/images/detail/thick-box-1.jpg"
+                                 src="{{ s1.img.url }}" alt="{{ s1.item_name }}" style="width: 600px; height: 600px;">
+                            <a href="#" class="btn-zoom open_qv"><i class="flaticon-magnifying-glass" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <form method="post" action="{% url 'add_to_cart' s1.id %}">
+                        {% csrf_token %}
+                        <div class="product-info-main">
+                            <div class="product-name"><a href="#">{{ s1.item_name }}</a></div>
+                            <span class="star-rating" style="color:gold;font-size:30px;">
+                                {% for _ in s1.full_stars %}â˜…{% endfor %}
+                                {% for _ in s1.empty_stars %}â˜†{% endfor %}
+                            </span>
+
+                            <div class="product-info-stock-sku">
+                                <div class="stock available">
+                                    <span class="label-stock">Availability: </span>{{ s1.stock }}
+                                </div>
+                            </div>
+
+                            <div class="product-infomation">
+                                Category: {{ s1.cat_name.category_name }}<br>
+                                Price: ${{ s1.price }}.00<br>
+                                Rating: {{ s1.rating }}/5
+                            </div>
+
+                            <div class="product-info-price">
+                                <span class="price">
+                                    <ins>${{ s1.price }}.00</ins>
+                                </span>
+                                Quantity:<input type="number" name="quantity" min="1" value="1" required>
+                            </div>
+
+                            <div class="single-add-to-cart">
+                                <button type="submit">Add to cart</button>
+                                <a href="compare.html" class="compare"><i class="fa fa-exchange"></i>Compare</a>
+                                <a href="wishlist.html" class="wishlist"><i class="fa fa-heart-o" aria-hidden="true"></i>Wishlist</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .hero-shell {
+        padding: 2.5rem 0 1rem;
+    }
+
+    .hero-card,
+    .showcase-card,
+    .sale-banner,
+    .service-card,
+    .category-card,
+    .product-card {
+        border: 0;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 24px 50px rgba(15, 23, 42, 0.08);
+        background: #fff;
+    }
+
+    .hero-card {
+        background:
+            radial-gradient(circle at top left, rgba(255, 183, 3, 0.20), transparent 25%),
+            linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+        color: #fff;
+    }
+
+    .hero-badge,
+    .mini-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    .hero-badge {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+    }
+
+    .mini-badge {
+        background: #fff3cd;
+        color: #7c5a00;
+    }
+
+    .hero-visual {
+        min-height: 100%;
+        border-radius: 24px;
+        background:
+            radial-gradient(circle at center, rgba(255,255,255,0.38), rgba(255,255,255,0.06) 55%, transparent 60%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .hero-visual img {
+        width: 100%;
+        max-width: 360px;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 40px rgba(0,0,0,0.25));
+    }
+
+    .quick-offer {
+        background: linear-gradient(135deg, #fff6db, #ffffff);
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-heading p {
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .product-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 30px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .product-thumb {
+        aspect-ratio: 1 / 1;
+        background: linear-gradient(180deg, #f8fafc, #eef2f7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.4rem;
+    }
+
+    .product-thumb img {
+        max-width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+        transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+        transform: scale(1.05);
+    }
+
+    .rating-stars {
+        color: #f59e0b;
+        letter-spacing: 0.12rem;
+        font-size: 0.88rem;
+    }
+
+    .category-card {
+        text-align: center;
+        padding: 1.6rem 1rem;
+        height: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        color: #162033;
+    }
+
+    .category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
+    }
+
+    .category-avatar {
+        width: 92px;
+        height: 92px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dbeafe, #fff3cd);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 8px rgba(255,255,255,0.7);
+    }
+
+    .category-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .sale-banner {
+        background: linear-gradient(135deg, #111827, #1f2937 55%, #334155 100%);
+        color: #fff;
+    }
+
+    .service-card {
+        padding: 1.5rem;
+        height: 100%;
+    }
+
+    .service-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #fff3cd, #dbeafe);
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<section class="hero-shell">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="hero-card p-4 p-lg-5 h-100">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <span class="hero-badge mb-3">Limited Stock! Grab Yours Now</span>
+                            <h1 class="display-5 fw-bold mb-3">Best Electronics Deals for Every Smart Shopper</h1>
+                            <p class="mb-4 text-white-50">Explore top-rated laptops, headphones, cameras, and accessories with premium quality, stylish design, and everyday value.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="{% url 'grid-product' %}" class="btn btn-warning btn-lg rounded-pill px-4 fw-semibold">Shop Now</a>
+                                <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">Contact Us</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="hero-visual">
+                                {% if new_arrivals %}
+                                    <img src="{{ new_arrivals.0.img.url }}" alt="{{ new_arrivals.0.item_name }}">
+                                {% elif featured_products %}
+                                    <img src="{{ featured_products.0.img.url }}" alt="{{ featured_products.0.item_name }}">
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="showcase-card quick-offer p-4 mb-4">
+                    <span class="mini-badge mb-3">Starting at Rs. 999</span>
+                    <h4 class="fw-bold mb-2">Premium Accessories</h4>
+                    <p class="text-secondary mb-3">Upgrade your setup with stylish gadgets and bestselling add-ons.</p>
+                    <a href="{% url 'grid-product' %}" class="btn btn-dark rounded-pill px-4">Browse Deals</a>
+                </div>
+
+                <div class="showcase-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Trending Picks</h5>
+                        <span class="text-muted small">Hot right now</span>
+                    </div>
+                    {% for product in featured_products|slice:":4" %}
+                        <a href="{% url 'detail' product.id %}" class="d-flex align-items-center gap-3 text-decoration-none {% if not forloop.last %}mb-3 pb-3 border-bottom{% endif %}">
+                            <div class="rounded-4 p-2 bg-light" style="width:72px;height:72px;">
+                                <img src="{{ product.img.url }}" alt="{{ product.item_name }}" class="w-100 h-100 object-fit-contain">
+                            </div>
+                            <div>
+                                <div class="fw-semibold text-dark">{{ product.item_name }}</div>
+                                <div class="small text-muted">{{ product.cat_name.category_name }}</div>
+                                <div class="fw-bold text-primary mt-1">Rs. {{ product.price }}</div>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <p class="text-muted mb-0">No trending products yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="sale-banner p-4 p-lg-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <span class="hero-badge mb-2">Big Sale Event</span>
+                    <h3 class="fw-bold mb-2">Up to 50% Off on best-selling electronics</h3>
+                    <p class="mb-0 text-white-50">Find great prices on smart devices, gaming gear, headphones, and more.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'grid-product' %}" class="btn btn-warning btn-lg rounded-pill px-4 fw-semibold">Shop Offers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <h2 class="section-title fw-bold mb-1">Popular Products</h2>
+                <p>Top picks our customers are loving right now.</p>
+            </div>
+            <a href="{% url 'grid-product' %}" class="btn btn-outline-dark rounded-pill px-4">View All</a>
+        </div>
+
+        <div class="row g-4">
+            {% for product in products|slice:":8" %}
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card h-100">
+                        <a href="{% url 'detail' product.id %}" class="product-thumb text-decoration-none">
+                            <img src="{{ product.img.url }}" alt="{{ product.item_name }}">
+                        </a>
+                        <div class="p-4">
+                            <div class="small text-muted mb-2">{{ product.cat_name.category_name }}</div>
+                            <h5 class="fw-bold fs-6 mb-2">
+                                <a href="{% url 'detail' product.id %}" class="text-decoration-none text-dark">{{ product.item_name }}</a>
+                            </h5>
+                            <div class="rating-stars mb-2">
+                                {% for _ in "12345" %}
+                                    <i class="bi bi-star-fill"></i>
+                                {% endfor %}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fw-bold fs-5 text-primary">Rs. {{ product.price }}</span>
+                            </div>
+                            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-dark w-100 rounded-pill">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info border-0 shadow-sm rounded-4">No products found.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <h2 class="section-title fw-bold mb-1">Popular Categories</h2>
+                <p>Jump straight into your favorite tech categories.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for category in categories %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'grid-product-by-category' category.id %}" class="category-card d-block">
+                        <div class="category-avatar">
+                            <img src="{{ category.cat_img.url }}" alt="{{ category.category_name }}">
+                        </div>
+                        <h6 class="fw-bold mb-1">{{ category.category_name }}</h6>
+                        <span class="small text-muted">Shop now</span>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <h2 class="section-title fw-bold mb-1">New Arrivals</h2>
+                <p>Freshly added products from the latest collection.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for product in new_arrivals %}
+                <div class="col-sm-6 col-lg-3">
+                    <div class="product-card h-100">
+                        <a href="{% url 'detail' product.id %}" class="product-thumb text-decoration-none">
+                            <img src="{{ product.img.url }}" alt="{{ product.item_name }}">
+                        </a>
+                        <div class="p-4">
+                            <div class="small text-muted mb-2">{{ product.cat_name.category_name }}</div>
+                            <h5 class="fw-bold fs-6 mb-2">
+                                <a href="{% url 'detail' product.id %}" class="text-decoration-none text-dark">{{ product.item_name }}</a>
+                            </h5>
+                            <div class="fw-bold fs-5 text-primary mb-3">Rs. {{ product.price }}</div>
+                            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-outline-dark w-100 rounded-pill">Add to Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border rounded-4">No new arrivals available yet.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon"><i class="bi bi-truck"></i></div>
+                    <h5 class="fw-bold">Free Shipping</h5>
+                    <p class="text-muted mb-0">Fast delivery on selected products with safe packaging and tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon"><i class="bi bi-tags"></i></div>
+                    <h5 class="fw-bold">Discount Offers</h5>
+                    <p class="text-muted mb-0">Save more with limited-time deals, seasonal offers, and bundle pricing.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon"><i class="bi bi-headset"></i></div>
+                    <h5 class="fw-bold">24/7 Support</h5>
+                    <p class="text-muted mb-0">Need help choosing products or managing orders? We are here anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

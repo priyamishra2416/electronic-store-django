@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- MAIN -->
+<main class="site-main site-login">
+    <div class="container">
+        <ol class="breadcrumb-page">
+            <li><a href="/home/">Home</a></li>
+            <li class="active"><a href="#">Logout</a></li>
+        </ol>
+    </div>
+
+    <div class="customer-login">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-sm-6 text-center">
+                    <h5 class="title-login">You have been logged out</h5>
+                    <p class="p-title-login">
+                        You have successfully logged out of your account.
+                    </p>
+
+                    <p class="form-row">
+                        <a href="/login/" class="button-submit" style="display:inline-block;">
+                            Login Again
+                        </a>
+                    </p>
+
+                    <p class="text-center">
+                        <a href="/home/" class="forgot-password">
+                            Go to Home
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- end MAIN -->
+
+{% endblock %}

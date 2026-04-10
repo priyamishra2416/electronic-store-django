@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .wishlist-page-clean {
+        padding: 2.5rem 0 4rem;
+    }
+
+    .wishlist-shell-clean {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .wishlist-header-clean {
+        background: linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+        color: #fff;
+        border-radius: 28px;
+        padding: 2rem;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    .wishlist-list-clean {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .wishlist-card-clean {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        background: #fff;
+        border-radius: 24px;
+        padding: 1.2rem;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wishlist-card-clean:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+    }
+
+    .wishlist-image-clean {
+        width: 140px;
+        height: 120px;
+        flex: 0 0 140px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #f8fafc, #eef2f7);
+        padding: 0.5rem;
+    }
+
+    .wishlist-image-clean img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 14px;
+    }
+
+    .wishlist-info-clean {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .wishlist-title-clean {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+
+    .wishlist-title-clean a {
+        color: #0f172a;
+        text-decoration: none;
+    }
+
+    .wishlist-title-clean a:hover {
+        color: #1d4ed8;
+    }
+
+    .wishlist-meta-clean {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .wishlist-price-clean {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #111827;
+    }
+
+    .wishlist-actions-clean {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .qty-select-clean {
+        width: 84px;
+        border-radius: 14px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        padding: 0.65rem 0.75rem;
+        font-weight: 600;
+        background: #fff;
+    }
+
+    .wishlist-btn-clean {
+        border: 0;
+        border-radius: 16px;
+        padding: 0.85rem 1.15rem;
+        font-weight: 700;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .wishlist-btn-clean:hover {
+        transform: translateY(-1px);
+        opacity: 0.96;
+    }
+
+    .wishlist-btn-primary {
+        background: linear-gradient(135deg, #111827, #1f2937);
+        color: #fff;
+    }
+
+    .wishlist-btn-remove {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .wishlist-empty-clean {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (max-width: 767.98px) {
+        .wishlist-card-clean {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .wishlist-image-clean {
+            width: 100%;
+            height: 220px;
+            flex-basis: auto;
+        }
+
+        .wishlist-actions-clean {
+            justify-content: space-between;
+        }
+    }
+</style>
+
+<section class="wishlist-page-clean">
+    <div class="container wishlist-shell-clean">
+        <div class="wishlist-header-clean">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill text-bg-light px-3 py-2 mb-3">Saved For Later</span>
+                    <h1 class="display-6 fw-bold mb-2">Wishlist</h1>
+                    <p class="mb-0 text-white-50">A cleaner, more professional wishlist layout with better spacing, actions, and product presentation.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'grid-product' %}" class="btn btn-warning btn-lg rounded-pill px-4 fw-semibold">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+
+        {% if wishlist_items %}
+            <div class="wishlist-list-clean">
+                {% for product in wishlist_items %}
+                    <article class="wishlist-card-clean">
+                        <a href="{% url 'detail' product.id %}" class="wishlist-image-clean">
+                            <img src="{{ product.img.url }}" alt="{{ product.item_name }}">
+                        </a>
+
+                        <div class="wishlist-info-clean">
+                            <h3 class="wishlist-title-clean">
+                                <a href="{% url 'detail' product.id %}">{{ product.item_name }}</a>
+                            </h3>
+                            <div class="wishlist-meta-clean">{{ product.cat_name.category_name }}</div>
+                            <div class="wishlist-price-clean">₹{{ product.price }}</div>
+                        </div>
+
+                        <div class="wishlist-actions-clean">
+                            <select class="qty-select-clean" aria-label="Quantity">
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+
+                            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="wishlist-btn-clean wishlist-btn-primary">Add to Cart</button>
+                            </form>
+
+                            <button type="button" class="wishlist-btn-clean wishlist-btn-remove">Remove</button>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="wishlist-empty-clean">
+                <h4 class="fw-bold mb-2">Your wishlist is empty</h4>
+                <p class="text-muted mb-4">Save products here to compare and add them to your cart later.</p>
+                <a href="{% url 'grid-product' %}" class="btn btn-dark rounded-pill px-4">Browse Products</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

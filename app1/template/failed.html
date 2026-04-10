@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="site-main py-5">
+    <div class="container">
+        <div class="card shadow-sm border-0 mx-auto" style="max-width: 640px;">
+            <div class="card-body p-5 text-center">
+                <h2 class="mb-3 text-danger">Payment Failed</h2>
+                <p class="mb-2">The payment was not completed successfully.</p>
+                <p class="mb-4">Order ID: {{ order.id }}</p>
+                <a href="{% url 'checkout' %}" class="btn btn-primary">Try Again</a>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
